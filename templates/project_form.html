@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if project else 'New' }} Quotation - Project Analysis MT{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>{{ 'Edit Quotation' if project else 'Add New Quotation' }}</h1>
+
+    <form id="projectForm" onsubmit="saveProject(event)">
+        {% if project %}
+        <input type="hidden" id="projectId" value="{{ project['id'] }}">
+        {% endif %}
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="quotation_number">Quotation Number</label>
+                <input type="text" id="quotation_number" name="quotation_number"
+                       value="{{ project['quotation_number'] if project else '' }}"
+                       placeholder="e.g. QT-2025-001">
+            </div>
+            <div class="form-group">
+                <label for="client_name">Client Name *</label>
+                <input type="text" id="client_name" name="client_name" required
+                       value="{{ project['client_name'] if project else '' }}"
+                       placeholder="Client / Company name">
+            </div>
+            <div class="form-group">
+                <label for="project_name">Project Name</label>
+                <input type="text" id="project_name" name="project_name"
+                       value="{{ project['project_name'] if project else '' }}"
+                       placeholder="Project title">
+            </div>
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    {% for s in status_options %}
+                    <option value="{{ s }}" {% if project and project['status'] == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" name="amount" step="0.01"
+                       value="{{ project['amount'] if project else '' }}"
+                       placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label for="currency">Currency</label>
+                <select id="currency" name="currency">
+                    <option value="SAR" {% if project and project['currency'] == 'SAR' %}selected{% endif %}>SAR</option>
+                    <option value="USD" {% if project and project['currency'] == 'USD' %}selected{% endif %}>USD</option>
+                    <option value="EUR" {% if project and project['currency'] == 'EUR' %}selected{% endif %}>EUR</option>
+                    <option value="AED" {% if project and project['currency'] == 'AED' %}selected{% endif %}>AED</option>
+                    <option value="QAR" {% if project and project['currency'] == 'QAR' %}selected{% endif %}>QAR</option>
+                    <option value="KWD" {% if project and project['currency'] == 'KWD' %}selected{% endif %}>KWD</option>
+                    <option value="BHD" {% if project and project['currency'] == 'BHD' %}selected{% endif %}>BHD</option>
+                    <option value="OMR" {% if project and project['currency'] == 'OMR' %}selected{% endif %}>OMR</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date_created">Date Created</label>
+                <input type="date" id="date_created" name="date_created"
+                       value="{{ project['date_created'] if project else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="date_submitted">Date Submitted</label>
+                <input type="date" id="date_submitted" name="date_submitted"
+                       value="{{ project['date_submitted'] if project else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location"
+                       value="{{ project['location'] if project else '' }}"
+                       placeholder="City / Site">
+            </div>
+            <div class="form-group">
+                <label for="contact_person">Contact Person</label>
+                <input type="text" id="contact_person" name="contact_person"
+                       value="{{ project['contact_person'] if project else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="contact_phone">Contact Phone</label>
+                <input type="text" id="contact_phone" name="contact_phone"
+                       value="{{ project['contact_phone'] if project else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="contact_email">Contact Email</label>
+                <input type="email" id="contact_email" name="contact_email"
+                       value="{{ project['contact_email'] if project else '' }}">
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Systems</label>
+            <div class="checkbox-grid">
+                {% set current_systems = project['systems'].split(',') if project and project['systems'] else [] %}
+                {% set current_systems_clean = [] %}
+                {% for s in current_systems %}
+                    {% if current_systems_clean.append(s.strip()) %}{% endif %}
+                {% endfor %}
+                {% for s in system_types %}
+                <label class="checkbox-label">
+                    <input type="checkbox" name="systems" value="{{ s }}"
+                           {% if s in current_systems_clean %}checked{% endif %}>
+                    {{ s }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="project_description">Description</label>
+            <textarea id="project_description" name="project_description" rows="4"
+                      placeholder="Project scope and details">{{ project['project_description'] if project else '' }}</textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3"
+                      placeholder="Additional notes">{{ project['notes'] if project else '' }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+                {{ 'Update Quotation' if project else 'Save Quotation' }}
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary btn-large">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
