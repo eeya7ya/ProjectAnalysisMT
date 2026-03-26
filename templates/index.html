@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Project Analysis MT{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Stats Cards -->
+    <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+            <div class="stat-value" id="statTotal">-</div>
+            <div class="stat-label">Total Projects</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="statAmount">-</div>
+            <div class="stat-label">Total Amount</div>
+        </div>
+        <div class="stat-card stat-won">
+            <div class="stat-value" id="statWon">-</div>
+            <div class="stat-label">Won</div>
+        </div>
+        <div class="stat-card stat-lost">
+            <div class="stat-value" id="statLost">-</div>
+            <div class="stat-label">Lost</div>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <h2>Search & Analyze Projects</h2>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search anything... e.g. 'CCTV', 'Mohammed Jako', 'Fire Alarm Riyadh'..."
+                   autocomplete="off">
+            <button onclick="doSearch()" class="btn btn-primary">Search</button>
+        </div>
+        <div class="search-hint">
+            Type any keyword to search across all fields: client names, systems (CCTV, Fire Alarm...), locations, descriptions, etc.
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-row">
+            <select id="filterStatus">
+                <option value="">All Statuses</option>
+                {% for s in status_options %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+            <select id="filterSystem">
+                <option value="">All Systems</option>
+                {% for s in system_types %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+            <input type="date" id="filterDateFrom" title="Date From">
+            <input type="date" id="filterDateTo" title="Date To">
+            <button onclick="clearFilters()" class="btn btn-secondary">Clear Filters</button>
+            <button onclick="exportResults()" class="btn btn-export">Export CSV</button>
+        </div>
+    </div>
+
+    <!-- System Distribution -->
+    <div class="system-tags" id="systemTags"></div>
+
+    <!-- Results -->
+    <div class="results-section">
+        <div class="results-header">
+            <h3>Results <span id="resultsCount"></span></h3>
+            <div class="sort-controls">
+                <select id="sortField" onchange="doSearch()">
+                    <option value="updated_at">Last Updated</option>
+                    <option value="date_created">Date Created</option>
+                    <option value="client_name">Client Name</option>
+                    <option value="amount">Amount</option>
+                    <option value="quotation_number">Quote #</option>
+                </select>
+                <button id="sortOrder" onclick="toggleSort()" class="btn btn-small" title="Toggle sort order">&#9660;</button>
+            </div>
+        </div>
+        <div class="results-table-wrap">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Quote #</th>
+                        <th>Client Name</th>
+                        <th>Project</th>
+                        <th>Systems</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                    <tr><td colspan="8" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+</div>
+{% endblock %}

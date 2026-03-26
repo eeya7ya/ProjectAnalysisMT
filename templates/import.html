@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Import Excel - Project Analysis MT{% endblock %}
+
+{% block content %}
+<div class="import-page">
+    <h1>Import Projects from Excel</h1>
+
+    <div class="import-instructions">
+        <h3>How it works</h3>
+        <p>Upload your Excel file (.xlsx or .xls) and the system will automatically detect columns based on header names.</p>
+        <p><strong>Supported column names:</strong></p>
+        <div class="column-hints">
+            <span class="hint-tag">Quotation / Quote No / Ref</span>
+            <span class="hint-tag">Client / Customer / Company</span>
+            <span class="hint-tag">Project / Title / Subject</span>
+            <span class="hint-tag">Description / Scope</span>
+            <span class="hint-tag">System / Systems / Type</span>
+            <span class="hint-tag">Amount / Total / Value / Price</span>
+            <span class="hint-tag">Date / Created / Issued</span>
+            <span class="hint-tag">Status / Result</span>
+            <span class="hint-tag">Location / City / Site</span>
+            <span class="hint-tag">Contact / Attention</span>
+            <span class="hint-tag">Phone / Mobile / Tel</span>
+            <span class="hint-tag">Email</span>
+            <span class="hint-tag">Notes / Remarks</span>
+        </div>
+    </div>
+
+    <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">&#128196;</div>
+        <p>Drag & drop your Excel file here</p>
+        <p class="text-muted">or</p>
+        <label class="btn btn-primary upload-btn">
+            Browse Files
+            <input type="file" id="fileInput" accept=".xlsx,.xls" style="display:none"
+                   onchange="handleFileSelect(this.files[0])">
+        </label>
+        <p class="text-muted upload-hint">Supports .xlsx and .xls files (max 50MB)</p>
+    </div>
+
+    <div id="uploadProgress" class="upload-progress" style="display:none">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText">Uploading...</p>
+    </div>
+
+    <div id="importResult" class="import-result" style="display:none">
+        <h3>Import Results</h3>
+        <div class="result-stats" id="resultStats"></div>
+        <div class="result-errors" id="resultErrors"></div>
+        <div class="result-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">View All Projects</a>
+            <button onclick="resetUpload()" class="btn btn-secondary">Import Another File</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

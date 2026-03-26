@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ project['project_name'] or project['quotation_number'] }} - Project Analysis MT{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+    <div class="detail-header">
+        <div>
+            <h1>{{ project['project_name'] or 'Untitled Project' }}</h1>
+            <span class="quote-number">{{ project['quotation_number'] }}</span>
+        </div>
+        <div class="detail-actions">
+            <a href="{{ url_for('project_edit', project_id=project['id']) }}" class="btn btn-primary">Edit</a>
+            <button onclick="deleteProject({{ project['id'] }})" class="btn btn-danger">Delete</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-card">
+            <h3>Client Information</h3>
+            <div class="detail-field">
+                <label>Client Name</label>
+                <span>{{ project['client_name'] }}</span>
+            </div>
+            <div class="detail-field">
+                <label>Contact Person</label>
+                <span>{{ project['contact_person'] or '-' }}</span>
+            </div>
+            <div class="detail-field">
+                <label>Phone</label>
+                <span>{{ project['contact_phone'] or '-' }}</span>
+            </div>
+            <div class="detail-field">
+                <label>Email</label>
+                <span>{{ project['contact_email'] or '-' }}</span>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3>Project Details</h3>
+            <div class="detail-field">
+                <label>Status</label>
+                <span class="status-badge status-{{ project['status']|lower|replace(' ', '-') }}">
+                    {{ project['status'] }}
+                </span>
+            </div>
+            <div class="detail-field">
+                <label>Amount</label>
+                <span class="amount">{{ "{:,.2f}".format(project['amount'] or 0) }} {{ project['currency'] }}</span>
+            </div>
+            <div class="detail-field">
+                <label>Location</label>
+                <span>{{ project['location'] or '-' }}</span>
+            </div>
+            <div class="detail-field">
+                <label>Date Created</label>
+                <span>{{ project['date_created'] or '-' }}</span>
+            </div>
+            <div class="detail-field">
+                <label>Date Submitted</label>
+                <span>{{ project['date_submitted'] or '-' }}</span>
+            </div>
+        </div>
+
+        <div class="detail-card full-width">
+            <h3>Systems</h3>
+            <div class="systems-list">
+                {% for s in project['systems'].split(',') if s.strip() %}
+                <span class="system-tag">{{ s.strip() }}</span>
+                {% else %}
+                <span class="text-muted">No systems specified</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="detail-card full-width">
+            <h3>Description</h3>
+            <p>{{ project['project_description'] or 'No description' }}</p>
+        </div>
+
+        <div class="detail-card full-width">
+            <h3>Notes</h3>
+            <p>{{ project['notes'] or 'No notes' }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
